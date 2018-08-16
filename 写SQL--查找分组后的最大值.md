@@ -23,7 +23,9 @@ mysql> select * from test;
    而id和name不满足要求，返回的结果会错位。
 尝试二：
   ```
-  select t1.id,name,age,id from test as t1,(select Max(age)as age,class group by class)as t2 
+  select t1.id,name,age,id from test as t1,
+
+  (select Max(age)as age,class group by class)as t2 
 
   where t1.class= t2.class and t1.age = t2.age
   ```
