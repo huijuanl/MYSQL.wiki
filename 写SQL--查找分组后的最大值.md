@@ -18,7 +18,8 @@ mysql> select * from test;
   ```
   selecet id,name,Max(age),class group by class
   ```   
-  上面这个写法是错误的，
+  上面这个写法是错误的，因为
+   **包含group by 的SQL语句，select的列要么是聚合函数，要么只能出现在group by 子句中**
 
 参考链接
 --
