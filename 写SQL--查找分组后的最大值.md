@@ -23,7 +23,9 @@ mysql> select * from test;
    而id和name不满足要求，返回的结果会错位。
 尝试二：
   ```
-  select t1.id,name,age,id from test as t1,(select Max(age)as age,class group by class)as t2 where t1.class= t2.class and t1.age = t2.age
+  select t1.id,name,age,id from test as t1,(select Max(age)as age,class group by class)as t2 
+
+  where t1.class= t2.class and t1.age = t2.age
   ```
   这条语句引用了两个表（t1 和 t2），语义上相当于内连接（INNER JOIN）。子查询可以作为一个一次性的视图(子查询必须用括号括起来，一般后面接"as 表名"来将子查询的结果保存下来 )
 
