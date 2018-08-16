@@ -43,6 +43,7 @@ GROUP BY 子句结果的显示是无限的。
 
 只有 SELECT 子句和 HAVING 子句中能够使用聚集函数，特别是 WHERE 子句中无法使用。
 
+参考链接
 --
 https://segmentfault.com/q/1010000004138670
 https://segmentfault.com/a/1190000004157112
