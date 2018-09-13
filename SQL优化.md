@@ -33,12 +33,40 @@ select count(distinct ziduan1),count(distinct ziduan2) from tablename//count越�
 select id from t where name like '%abc%'
 ```
 
+* 少用null 
+
+应尽量避免在 where 子句中对字段进行 null 值判断，否则将导致引擎放弃使用索引而进行全表扫描，如：
+```
+select id from t where num is null
+```
+可以在num上设置默认值0，确保表中num列没有null值，然后这样查询：
+```
+select id from t where num=0
+```
+* in 和 not in 也要慎用，否则会导致全表扫描，如：
+```
+select id from t where num in(1，2，3)
+```
+对于连续的数值，能用 between 就不要用 in 了：
+```
+select id from t where num between 1 and 3
+```
+
+* 应尽量避免在 where 子句中使用!=或<>操作符，否则引擎将放弃使用索引而进行全表扫描。
+
+解决方法：通过把不等于操作符改成or，可以使用索引，避免全表扫描。例如，
+把column<>’aaa’，改成column<’aaa’ or column>’aaa’，就可以使用索引了。
+
 尽量避免使用子查询
 --
+带有子查询的sql，执行奇慢无比。
 
-多表join时尽量用小表去join大表
+
+尽量选择数据量少的表作为主表
 --
+多表join时尽量用小表去join大表，比如left join的时候，主表的所有列都会保留，如果主表的数据量少占用的内存更小。
 
 参考链接
 --
 https://www.zhihu.com/question/36431635
+https://github.com/jxnu-liguobin/Java-Learning-Summary/blob/master/src/cn/edu/jxnu/questions/MySQL.md
