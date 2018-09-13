@@ -38,7 +38,7 @@ select t1.id,name,t1.age,t1.class from
 (select Max(age)as age,class from test group by class)as t2
 inner join test t1 on t1.age = t2.age and t1.class = t2.class
 ```
-尝试四：另一种子查询方式
+尝试四：另一种子查询方式--嵌套子查询
 ```
 select t1.id,name,t1.age,t1.class from test t1 
 where t1.age = (select max(age) from test t2 where t2.class = t1.class)
