@@ -12,12 +12,32 @@
   判断离散程度的方法是： 
 
 ```
-select count(distinct ziduan1),count(distinct ziduan2) from tablename
+select count(distinct ziduan1),count(distinct ziduan2) from tablename//count越大越离散
 ```
+
+* 索引一般情况下都是高效的。不过凡是都有两面性，索引是以空间换时间的一种策略，索引本身在提高查询效率的同时会影响插入、更新、删除的效率。不当的使用索引不仅增加了写操作的负担，也会影响读取的效率。索引越多，数据库分析的越慢。 
+
+注意点：
+
+（1）InnoDB 每个索引都会加上主键，联合索引不要加上主键，innodb会自动加，否则会冗余。 
+
+（2）索引存在的目的是为了加快查询的效率，不过不是索引越多越好，建立索引要适当才好。过多的索引会增加数据库判断使用什么索引来查询的开
+销，所以，有时候也会出现以去掉重复或者无效的索引为优化手段的优化方式。
+
+（3）主键已经是索引了，所以primay key 的主键不用再设置unique唯一索引了。
+
 不使用某些关键字避免全表扫描
 --
+* 少用like。下面的查询也将导致全表扫描： 
+```
+select id from t where name like '%abc%'
+```
 
+尽量避免使用子查询
+--
 
+多表join时尽量用小表去join大表
+--
 
 参考链接
 --
